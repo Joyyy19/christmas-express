@@ -33,8 +33,7 @@ form{display:flex;flex-direction:column;gap:14px;align-items:center}
 #way::before{content:"";position:absolute;inset:21px 0 auto;height:4px;border-radius:2px;background:#ffffff66}
 #fill{position:absolute;left:0;top:21px;height:4px;border-radius:2px;background:var(--gold);width:0}
 #fill::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid #fff}
-#hp{position:fixed;left:24px;top:68px;display:flex;gap:5px;pointer-events:none}#hp svg{width:30px;height:28px;fill:#ff6b84;stroke:#fff;stroke-width:2.4;paint-order:stroke;overflow:visible;filter:drop-shadow(0 2px 4px #2b205088);transition:transform .3s,fill .3s}#hp .gone{fill:#4a3d6e;stroke:#ffffff66;transform:scale(.78)}
-#pow{position:fixed;left:40px;top:110px;width:112px;height:12px;border-radius:9px;background:#2b2050aa;border:2px solid #fff;pointer-events:none}#pow i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff9fb2,#ffd98a);transition:width .15s}#pow svg{position:absolute;left:-19px;top:-10px;width:29px;fill:#ffd98a;stroke:#fff;stroke-width:1.4;overflow:visible}#pow.on{box-shadow:0 0 16px 4px #ffd98acc}#pow.on i{background:#ffd98a}
+#pow{position:fixed;left:40px;top:76px;width:112px;height:12px;border-radius:9px;background:#2b2050aa;border:2px solid #fff;pointer-events:none}#pow i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff9fb2,#ffd98a);transition:width .15s}#pow svg{position:absolute;left:-19px;top:-10px;width:29px;fill:#ffd98a;stroke:#fff;stroke-width:1.4;overflow:visible}#pow.on{box-shadow:0 0 16px 4px #ffd98acc}#pow.on i{background:#ffd98a}
 #say{position:fixed;left:50%;bottom:clamp(22px,6vh,56px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:94vw;font-size:clamp(23px,3vw,31px);line-height:1.3;transition:opacity .35s;pointer-events:none}
 #say.off{opacity:0}
 #face{position:static;width:68px;height:68px;border-radius:50%;border:3px solid #fff;flex:none;box-shadow:0 4px 14px #2b205066}
@@ -59,18 +58,19 @@ form{display:flex;flex-direction:column;gap:14px;align-items:center}
 <div id="hud" hidden><div id="stat"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#f08a9b" d="M1 5h16v4H1zM2 10h14v7H2z"/><path fill="#fff" d="M7.5 5h3v12h-3zM9 5C5 5 3 1 6 1c2 0 3 4 3 4s1-4 3-4c3 0 1 4-3 4z"/></svg><b id="ng">0</b></span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#ffd98a" d="M9 1l2.4 5.2 5.6.7-4.1 3.9 1 5.7L9 13.7l-4.9 2.8 1-5.7L1 6.9l5.6-.7z"/></svg><b id="ns">0</b></span><span id="extra"></span></div>
 <div id="way"><div id="fill"></div></div><div id="gap"></div>
 <button id="mute" aria-label="声音"></button><button id="pause" aria-label="暂停"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2h4v14H4zM11 2h4v14h-4z"/></svg></button></div>
-<div id="hp" hidden><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C-4 9 3 1 8 2c2 0 4 2 4 4 0-2 2-4 4-4 5-1 12 7-4 18z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C-4 9 3 1 8 2c2 0 4 2 4 4 0-2 2-4 4-4 5-1 12 7-4 18z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C-4 9 3 1 8 2c2 0 4 2 4 4 0-2 2-4 4-4 5-1 12 7-4 18z"/></svg></div>
 <div id="pow" hidden aria-hidden="true"><i></i><svg viewBox="0 0 18 18"><path d="M9 1l2.4 5.2 5.6.7-4.1 3.9 1 5.7L9 13.7l-4.9 2.8 1-5.7L1 6.9l5.6-.7z"/></svg></div>
 <div id="say" class="off ink" aria-hidden="true"><canvas id="face" width="204" height="204"></canvas><span id="line"></span></div><div id="sr" aria-live="polite"></div>
 <div id="title"><header><h1>叮咚！圣诞特快<canvas id="logo" aria-hidden="true"></canvas></h1></header>
-<form id="f"><button class="go" id="start">出发！</button><p id="tip" class="ink">按住飞起来，松开滑下去<br>集满星星，就能无敌冲刺</p><button type="button" class="txt" id="free" hidden>不回家，飞到天亮</button></form></div>
+<form id="f"><button class="go" id="start">出发！</button><p id="tip" class="ink">按住飞起来，松开滑下去<br>什么都别撞到，一碰就翻车</p><button type="button" class="txt" id="free" hidden>不回家，飞到天亮</button></form></div>
 <div class="sheet" id="pz" hidden><div class="card"><h2>歇一会儿~</h2><p>我在这里等你</p><div class="row"><button class="go" id="resume">继续飞</button><button id="quit">回到小镇</button></div></div></div>
 <div class="sheet" id="end" hidden><div class="card" id="letter"><div id="body"></div><div id="sign"></div><p id="sum"></p><div class="row"><button class="go" id="again">再飞一次</button><button id="more">不想回家</button></div></div></div>
 <script>
 /* 飞行手感与关卡。y 轴向下，雪面高度由 world.T(x) 给出。 */
 /* 按住时向上的力 lift、松开时的重力 fall、最快升降速度、天空顶、巡航速度 */
-const TUNE = { lift: 1500, fall: 1150, up: 430, down: 470, sky: -560, cruise: 520, min: 390, cap: 900, length: 98000, need: 50, rush: 4 }; // need：集多少星星能冲刺，rush：冲刺几秒
+const TUNE = { lift: 2100, fall: 1500, up: 500, down: 500, sky: -560, cruise: 400, min: 360, cap: 900, length: 84000, need: 35, rush: 4 }; // need：集多少星星能冲刺，rush：冲刺几秒
 
+/* 每种障碍的碰撞范围：左右、上下 */
+const HIT = { cloud: [48, 34], owl: [32, 30], snow: [36, 38], ball: [36, 36], tree: [30, 70], house: [42, 66] };
 function rng(seed) {
   return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -98,31 +98,31 @@ class World {
       if (!this.endless && x > this.L - 2600) {
         k.push([this.L - 1100, -60], [this.L + 6000, -60]); this.done = true; break;
       }
-      const top = -R(110, 190 + ch * 22), wu = Math.max(R(290, 430), (y - top) * 2);
-      const cx = x + wu, low = R(-20, 30), wd = Math.max(R(300, 470), (low - top) * 2);
+      const top = -R(70, 125 + ch * 12), wu = Math.max(R(360, 480), (y - top) * 2.8);
+      const cx = x + wu, low = R(-20, 30), wd = Math.max(R(360, 500), (low - top) * 2.8);
       k.push([cx, top], [cx + wd, low]); this.n++;
       const n = this.n;
-      if (n % 2 === 0 && ++this.total) this.houses.push({ x: n % 6 === 0 ? cx + wd : cx, v: n % 3, lit: 0 });
+      const house = n > 1 && n % 3 === 2; if (house) { this.total++; this.houses.push({ x: cx, v: this.total % 3, lit: 0 }); this.foes.push({ k: 'house', x: cx, y: null, alt: 46, sway: 0 }); }
       if (n % 3 === 1) for (let i = 0; i < 7; i++) {
-        const t = i / 6; this.stars.push({ x: cx - 60 + 560 * t, y: top - 70 - 640 * t * (1 - t) });
+        const t = i / 6; this.stars.push({ x: cx - 60 + 560 * t, y: top - 150 - 480 * t * (1 - t) });
       }
       if (n % 3 === 2) { const h = R(170, 260), g = R(50, 90); for (let i = 0; i < 8; i++) this.stars.push({ x: cx + 40 + i * 72, y: top + 60 - h - Math.sin(i / 7 * Math.PI * 2) * g }); }
       if (n % 5 === 3) for (let i = 0; i < 5; i++) this.stars.push({ x: cx + wd * (.3 + i * .15), y: null });
       /* 障碍：雪人站在坡上，雪球迎面滚来，乌云停在空中，猫头鹰上下飘 */
       const lv = this.level(x), foe = (k, x, alt) => this.foes.push({ k, x, y: null, alt, sway: k === 'owl' ? 55 : k === 'cloud' && lv > 1 ? 20 : 0 }); // alt：离雪面多高
-      if (n > 1 && n % 4 === 1) foe('snow', cx + wd * R(.35, .7), 42);
-      if (n > 3 && n % 4 === 3) foe(lv > .4 ? 'ball' : 'snow', cx + wd * .5 + (lv > .4 ? 500 : 0), 42);
-      if (n > 2 && n % 2 === 0 && (lv > .6 || n % 6)) foe('cloud', cx + wd * R(.85, 1.1), R(140, 250)); // 低空乌云停在谷底上方，就在平时飞的高度，可以钻过去也可以飞过去
-      if (n > 2 && n % 4 === 3) foe('cloud', cx - R(0, 60), n % 8 < 4 ? R(170, 240) : R(290, 410)); // 坡顶上的乌云，一会儿低一会儿高
-      if (lv < .8 && n > 8 && n % 16 === 13) foe('cloud', cx + R(0, 60), R(205, 260)); // 专门拦住一直平飞的
-      if (lv >= 1 && n % 8 === 0) foe('owl', cx + wd + R(60, 160), R(200, 260));
+      /* 每个坡一个主要障碍：房子、地上的（雪人/圣诞树/雪球）、低空乌云轮着来 */
+      const q = Math.floor(n / 3), rest = this.r() < (lv < .5 ? .6 : lv < 1 ? .45 : lv < 2 ? .3 : .15); // 开头常有喘息的空档
+      if (!rest && n > 2 && n % 3 === 0) { if (lv > .5 && q % 3 === 2) foe('ball', cx + wd * .5 + 450, 42); else foe(q % 2 ? 'tree' : 'snow', cx + wd * R(.35, .6), q % 2 ? 50 : 42); }
+      if (!rest && n > 3 && n % 3 === 1) foe('cloud', q % 2 ? cx : cx + wd * R(.9, 1.1), q % 3 === 2 ? R(300, 420) : R(175, 300)); // 乌云忽高忽低
+      if (n > 5 && n % 6 === 0) foe('cloud', cx - 40, R(300, 430)); // 地上有障碍时，上面也压一朵
+      if (lv >= 2 && n % 6 === 4) foe(lv < 2 ? 'tree' : 'owl', cx + (lv < 2 ? wd * .25 : wd + 120), lv < 2 ? 50 : R(210, 260));
       if (n > 3 && n % 3 === 0) { foe('cloud', cx + R(60, 200), 0); this.foes[this.foes.length - 1].y = TUNE.sky - 30; } // 高空乌云，不能一直按住
-      if (n % 12 === 5) this.mugs.push({ x: cx + wd * .5, y: top - 90 });
+      if (n % 12 === 3) this.mugs.push({ x: cx + wd * .5, y: top - 90 });
       if (ch === 2 && n % 2 === 0) this.ribbons.push({ x: cx + R(120, 260), y: top - R(120, 220) });
     }
-    for (const s of this.stars) if (s.y === null) s.y = this.T(s.x) - 34;
     for (const o of this.foes) if (o.y === null) o.y = this.T(o.x) - o.alt;
-    this.stars = this.stars.filter(s => s.got || !this.foes.some(o => o.k === 'cloud' && o.y !== null && Math.abs(s.x - o.x) < 110 && Math.abs(s.y - o.y) < 85)); // 星星不藏在乌云里
+    for (const s of this.stars) if (s.y === null) s.y = this.T(s.x) - 34;
+    this.stars = this.stars.filter(s => s.got || !this.foes.some(o => Math.abs(s.x - o.x) < (o.k === 'cloud' ? 110 : 85) && Math.abs(s.y - o.y) < (o.k === 'cloud' ? 85 : HIT[o.k][1] + 50))); // 星星不藏在障碍里
   }
   foeY(o, t) { return o.sway ? o.y + Math.sin(t * 1.6 + o.x) * o.sway : o.y; }
   seg(x) {
@@ -141,7 +141,7 @@ class Flight {
   constructor(world) {
     this.w = world; this.x = 20; this.y = world.T(20); this.vx = 340; this.vy = 0;
     this.ground = true; this.air = 0; this.combo = 0; this.best = 0; this.gifts = 0; this.starsGot = 0;
-    this.t = 0; this.time = 40; this.stop = false; this.ev = []; this.hi = 0; this.missed = 0; this.hp = 3; this.safe = 0; this.power = 0; this.rush = 0; this.smashed = 0;
+    this.t = 0; this.time = 40; this.stop = false; this.ev = []; this.hi = 0; this.missed = 0; this.hp = 1; this.safe = 0; this.power = 0; this.rush = 0; this.smashed = 0;
   }
   get speed() { return Math.hypot(this.vx, this.vy); }
   get alt() { return Math.max(0, this.w.T(this.x) - this.y); }
@@ -156,7 +156,7 @@ class Flight {
       const room = Math.max(-1, Math.min(1, (this.y - TUNE.sky) / 130)); // 越靠近天顶，升力越小
       const want = -TUNE.up * room; this.vy += Math.max(-TUNE.lift * d, Math.min(TUNE.fall * d, want - this.vy));
     } else { this.vy += (home ? 2000 : TUNE.fall) * d; if (!this.ground && !home && this.vy > TUNE.down) this.vy = TUNE.down; }
-    const fast = this.rush > 0 && !home, cruise = fast ? 960 : TUNE.cruise + 38 * w.level(this.x), cap = fast ? 1000 : TUNE.cap;
+    const fast = this.rush > 0 && !home, cruise = fast ? 960 : TUNE.cruise + 45 * w.level(this.x), cap = fast ? 1000 : TUNE.cap;
     if (fast) { this.rush -= d; if (this.rush <= 0) { this.safe = 1; this.ev.push(['calm']); } }
     if (!this.ground || fast) this.vx += (cruise - this.vx) * (this.vx < cruise ? (fast ? 4 : .9) : (this.vx > 860 ? 1.2 : .12)) * d;
     if (this.vx > cap) this.vx = cap;
@@ -188,14 +188,12 @@ class Flight {
     for (const o of w.foes) {
       if (o.hit) continue;
       if (o.k === 'ball' && o.x - this.x < 1000 && o.x > this.x - 700) { o.x -= 190 * d; o.y = w.T(o.x) - 36; }
-      const dx = o.x - this.x - 10, dy = Math.abs(w.foeY(o, this.t) - this.y + 32), big = o.k === 'cloud';
-      if (fast) { if (Math.abs(dx) < 120 && dy < 120) { o.hit = 1; this.smashed++; this.gifts++; this.ev.push(['smash', o]); } continue; }
-      if (this.safe <= 0 && Math.abs(dx) < (big ? 54 : o.k === 'owl' ? 38 : 46) && dy < (o.k === "owl" ? 34 : 38)) {
-        o.hit = 1; this.hp--; this.safe = 1.4; this.combo = 0; this.vx *= .7; this.power = Math.floor(this.power / 2); this.ev.push(['hit', o]);
-        if (this.hp <= 0) { this.stop = true; this.ev.push(['fail', o]); return; }
-      } else if (!o.past && dx < -50) { o.past = 1; if (this.safe <= 0 && dy < 95 && !home) { this.charge(4); this.ev.push(['close', o]); } }
+      const dx = o.x - this.x - 10, dy = Math.abs(w.foeY(o, this.t) - this.y + 32), [hw, hh] = HIT[o.k];
+      if (fast) { if (o.k !== 'house' && Math.abs(dx) < 120 && dy < 120) { o.hit = 1; this.smashed++; this.gifts++; this.ev.push(['smash', o]); } continue; }
+      if (this.safe <= 0 && Math.abs(dx) < hw && dy < hh) { o.hit = 1; this.hp--; this.vx *= .7; this.ev.push(['hit', o]); if (this.hp <= 0) { this.stop = true; this.ev.push(['fail', o]); return; } this.safe = 1; }
+      else if (!o.past && dx < -hw) { o.past = 1; if (this.safe <= 0 && dy < hh + 36 && !home && o.k !== 'house') { this.charge(3); this.ev.push(['close', o]); } }
     }
-    for (const m of w.mugs) if (!m.got && Math.abs(m.x - this.x - 20) < 66 && Math.abs(m.y - this.y + 30) < 66) { m.got = 1; const up = this.hp < 3; if (up) this.hp++; this.ev.push(['mug', m, up]); }
+    for (const m of w.mugs) if (!m.got && Math.abs(m.x - this.x - 20) < 66 && Math.abs(m.y - this.y + 30) < 66) { m.got = 1; this.charge(12); this.ev.push(['mug', m]); }
     for (const r of w.ribbons) if (!r.got && Math.abs(r.x - this.x) < 70 && Math.abs(r.y - this.y + 25) < 105) { r.got = 1; this.vx *= 1.18; this.vy -= 60; this.ev.push(['aurora', r]); }
     if (w.endless) { this.time -= d * (1 + this.t / 110); if (this.time <= 0) { this.time = 0; this.stop = true; this.ev.push(['dawn']); } }
   }
@@ -207,7 +205,7 @@ function pilot(f) {
   let y = c ? c.y : w.T(f.x + 200) - 110;
   if (f.rush <= .4) for (const o of w.foes) if (!o.hit && o.x > f.x - 70 && o.x < f.x + 400) {
     const k = w.foeY(o, f.t + Math.max(0, o.x - f.x) / f.vx) + 32;
-    if (o.k === 'snow' || o.k === 'ball') y = Math.min(y, k - 95); else if (Math.abs(y - k) < 115) y = y < k || k > w.T(o.x) - 150 ? k - 120 : k + 120;
+    if (HIT[o.k][1] > 40) y = Math.min(y, k - HIT[o.k][1] - 40); else if (Math.abs(y - k) < 115) y = y < k || k > w.T(o.x) - 150 ? k - 120 : k + 120;
   }
   y = Math.min(y, w.T(f.x + f.vx * .3) - 20);
   return f.y + f.vy * .2 > y;
@@ -236,7 +234,8 @@ const REACT = {
   ball: ['被雪球撞到啦', '好大一颗雪球！', '雪球：让一让呀'],
   smash: ['撞飞！', '借过借过！', '咻——'],
   close: ['好险！', '擦过去啦！', '差一点点'],
-  last: ['小心，只剩一颗心啦', '抱紧小熊，慢慢来'],
+house: ['咚！撞到房子啦', '屋里的人：谁呀？', '走错门啦'],
+  tree: ['撞到圣诞树啦', '圣诞树：哎哟！', '沾了一身松针'],
   aurora: ['抓住极光啦！', '滑起来啦！'],
   miss: ['没关系，还有下一家', '哎呀，飞过头啦'],
   high: ['哇，看得见整个镇子', '再高就碰到月亮啦'],
@@ -411,6 +410,7 @@ function owl(x, y, t) {
   path('#9c7aa6', 'M-22 -6C-24 -26 -20 -34 -20 -34L-9 -27H9L20 -34C20 -34 24 -26 22 -6C22 16 12 25 0 25C-12 25 -22 16 -22 -6Z'); path('#f3dfe6', 'M-13 4C-12 18 -6 22 0 22C6 22 12 18 13 4C6 -1 -6 -1 -13 4Z'); path(null, 'M-6 9q3 3 6 0q3 3 6 0M-3 15q3 3 6 0', '#c9a9bd', 1.8);
   ball(-9, -10, 9.5, '#fff6ea'); ball(9, -10, 9.5, '#fff6ea'); ball(-8, -9, 4.6, '#43303f'); ball(8, -9, 4.6, '#43303f'); ball(-6.6, -10.6, 1.6, '#fff'); ball(9.4, -10.6, 1.6, '#fff'); path('#f6b94a', 'M-4 -4H4L0 4Z'); path(null, 'M-5 25v5M5 25v5', '#f6b94a', 3); c.restore();
 }
+function xtree(x, y, t) { /* 会撞到的圣诞树 */ shine(x, y - 60, 90, .5); pine(x, y, 1.12, '#2f7a5e', '#22594c', '#fff5f0'); shine(x, y - 120, 30, 1); star(x, y - 120, 10, Math.sin(t * 2) * .15); for (let j = 0; j < 8; j++) ball(x + Math.sin(j * 2.4) * (4 + j * 4), y - 102 + j * 11, 3.6, Math.sin(t * 4 + j * 2) > -.2 ? ['#ffd98a', '#ff7f96', '#fff', '#9fd8ff'][j % 4] : '#5c8f7c'); }
 function mug(x, y, t) { c.save(); c.translate(x, y + Math.sin(t * 2.4 + x) * 5); c.rotate(Math.sin(t * 2) * .08); shine(0, 0, 58, 1); path(null, 'M13 -6C26 -8 26 12 12 10', '#fff', 5); path('#cf3f58', 'M-16 -12H15L12 16Q0 21 -13 16Z'); path('#fff', 'M-15 -2H14L13.4 4H-14.4Z'); c.fillStyle = '#7a4030'; c.beginPath(); c.ellipse(-.5, -12, 15.5, 4.5, 0, 0, TAU); c.fill(); rr(-8, -16, 8, 6, 2, '#fff'); rr(1, -15, 7, 5, 2, '#ffe9ee'); c.globalAlpha = .7; path(null, 'M-6 -22q-4 -5 0 -9q4 -4 0 -9M5 -22q-4 -5 0 -9q4 -4 0 -9', '#fff', 2.4); c.restore(); }
 function ribbon(x, y, t, got) { c.globalAlpha = got ? .25 : .85; for (const [k, col] of [[0, '#7df0c0'], [1, '#9fd8ff'], [2, '#ffa9cf']]) { c.strokeStyle = col; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); for (let i = -7; i <= 7; i++) { const a = x + i * 15, b = y + k * 14 - 14 + Math.sin(i * .5 + t * 3 + k * .5) * 16; i === -7 ? c.moveTo(a, b) : c.lineTo(a, b); } c.stroke(); } c.globalAlpha = 1; }
 
@@ -481,25 +481,26 @@ let told = {};
 const chat = k => { if (/fast|high/.test(k) && told[k] > 1) return; if (mode !== 'title' && !f.stop && quiet <= 0 && sayT <= 0 && !wish) { say(pick(k), 2.6); quiet = 14; told[k] = (told[k] || 0) + 1; } };
 function fly(m, from = 0, keep) {
   mode = m; w = new World(m === 'title' ? 7 : 1 + Math.floor(Math.random() * 1e6), m !== 'story'); f = new Flight(w); if (m === 'title') { f.time = 1e9; f.hp = 1e9; }
-  part = from; failT = 0; if (from) { const x = from * w.L / 3; w.grow(x + 5000); f.x = x; f.y = w.T(x); for (const h of w.houses) if (h.x < x) h.done = 1; w.foes = w.foes.filter(o => o.x > x + 1100); if (keep) { f.gifts = keep.gifts; f.starsGot = keep.starsGot; f.best = keep.best; f.smashed = keep.smashed; } }
+  part = from; failT = 0; if (from) { const x = from * w.L / 3; w.grow(x + 5000); f.x = x; f.y = w.T(x); w.houses = w.houses.filter(h => h.x > x + 1100); w.foes = w.foes.filter(o => o.x > x + 1100); if (keep) { f.gifts = keep.gifts; f.starsGot = keep.starsGot; f.best = keep.best; f.smashed = keep.smashed; } }
   hold = false; paused = false; bits = []; trail = []; pops = []; said = 0; if (from) while (said < 8 && LINES[said] * 3 < from + .02) said++; sayT = 0; dives = 0; homeT = 0; quiet = 4; told = {}; idle = wish = wait = 0; ang = 0; joy = 0;
   $('say').classList.add('off'); $('title').hidden = m !== 'title'; $('hud').hidden = m === 'title'; $('pz').hidden = $('end').hidden = true;
   $('way').style.visibility = m === 'story' ? '' : 'hidden'; $('extra').textContent = ''; $('free').hidden = !store.get('done', false);
-  $('pow').hidden = $('hp').hidden = m === 'title'; hearts(); camera(1); document.activeElement?.blur();
-  if (m !== 'title') { Snd.on(); const n = Snd.a?.currentTime + .05 || 0; Snd.bell(659, n, .34, 1.6); Snd.bell(523, n + .42, .34, 2); Snd.rate = 1; if (!Snd.song?.ev || from) Snd.play(BGM[from]); Snd.next += 1.3; }
+  $('pow').hidden = m === 'title'; camera(1); document.activeElement?.blur();
+  if (m !== 'title') { Snd.on(); const n = Snd.a?.currentTime + .05 || 0; Snd.bell(659, n, .34, 1.6); Snd.bell(523, n + .42, .34, 2); Snd.rate = 1; if (!Snd.song?.ev || from) Snd.play(BGM[Math.floor(from)]); Snd.next += 1.3; }
 }
 function pause(p) { if (mode === 'title' || !$('end').hidden || paused === p) return; paused = p; hold = false; $('pz').hidden = !p; if (p) { $('resume').focus(); Snd.wind(0); Snd.a?.suspend(); } else { $('resume').blur(); Snd.on(); } }
 let next = [];
+let oops = '';
 function finish(how) {
   const L = $('letter'), fail = how === 'fail', home = how === 'home'; if (home) store.set('done', true); let go = '再飞一次', back = '不想回家'; next = [() => fly('story'), () => fly('endless')];
   if (mode === 'endless') {
     const km = Math.round(f.x / 100), best = store.get('best', 0); if (km > best) store.set('best', km);
-    $('body').textContent = (fail ? '哎呀，翻车啦。' : '天亮啦。') + `\n你飞了 ${km} 里，\n` + (km > best ? '新纪录！' : `离纪录还差 ${best - km} 里。`);
+    $('body').textContent = (fail ? oops : '天亮啦。') + `\n你飞了 ${km} 里，\n` + (km > best ? '新纪录！' : `离纪录还差 ${best - km} 里。`);
     go = '再来嘛，就一次'; back = '回到小镇'; next = [() => fly('endless'), () => fly('title')];
   } else if (fail) {
-    const p = Math.min(2, Math.floor(f.x / w.L * 3)), left = 100 - Math.round(f.x / w.L * 100), had = { gifts: f.gifts, starsGot: f.starsGot, best: f.best, smashed: f.smashed };
-    $('body').textContent = '哎呀，翻车啦。\n小熊说它没事。\n' + (left < 25 ? `只差 ${left}% 就到家了！` : '再来嘛，就一次~');
-    go = p ? ['', '从森林继续', '从极光继续'][p] : '再来一次'; back = p ? '从头开始' : '回到小镇'; next = [() => fly('story', p, had), () => fly(p ? 'story' : 'title')];
+    const p = Math.min(5, Math.floor(f.x / w.L * 6)) / 2, left = 100 - Math.round(f.x / w.L * 100), had = { gifts: f.gifts, starsGot: f.starsGot, best: f.best, smashed: f.smashed };
+    $('body').textContent = oops + '\n小熊说它没事。\n' + (left < 25 ? `只差 ${left}% 就到家了！` : '再来嘛，就一次~');
+    go = p ? '接着飞' : '再来一次'; back = p ? '从头开始' : '回到小镇'; next = [() => fly('story', p, had), () => fly(p ? 'story' : 'title')];
   } else $('body').textContent = WORDS.letter;
   $('sign').textContent = home ? CUSTOM.from : '';
   $('sum').textContent = `礼物 ${f.gifts}　星星 ${f.starsGot}　撞飞 ${f.smashed}`;
@@ -539,12 +540,12 @@ function events() {
     if (k === 'miss') chat('miss');
     if (k === 'gift') { Snd.bell(784, 0, .16); Snd.bell(1047, Snd.a?.currentTime + .09, .16); bits.push({ gift: 1, x: f.x, y: f.y - 30, x0: f.x, y0: f.y - 30, h: a, l: 1 }); a.lit = 0; pop(a.x, w.T(a.x) - 175, b ? pick('gift3') + ' +3' : '+1', b); if (b) joy = 1.4; }
     if (k === 'star') { Snd.bell(1319 + (f.starsGot % 5) * 130, 0, .07, .4); spark(a.x, a.y, 4, '#ffd98a', 90); }
-    if (k === 'hit') { Snd.thud(); Snd.bell(330, 0, .2, .5); Snd.bell(262, Snd.a?.currentTime + .12, .2, .7); spark(a.x, w.foeY(a, f.t), 26, a.k === 'cloud' ? '#aab0cc' : '#fff', 280); pop(f.x, f.y - 120, pick(a.k), true); if (!calm) shake = 1.4; hearts(); if (f.hp === 1) { sayT = 0; quiet = 0; chat('last'); } }
+    if (k === 'hit') { Snd.thud(); Snd.bell(330, 0, .2, .5); Snd.bell(262, Snd.a?.currentTime + .12, .2, .7); spark(a.x, w.foeY(a, f.t), 26, a.k === 'cloud' ? '#aab0cc' : '#fff', 280); { const q = pick(a.k); oops = q + (/[！？。]$/.test(q) ? '' : '。'); pop(f.x, f.y - 120, q, true); } if (!calm) shake = 1.4; }
     if (k === 'rush') { [523, 659, 784, 1047, 1319, 1568].forEach((n, i) => Snd.bell(n, Snd.a?.currentTime + i * .06, .16)); Snd.rate = 1.3; pop(f.x, f.y - 130, '圣诞冲刺！', true); spark(f.x, f.y - 30, 40, '#ffd98a', 340); joy = TUNE.rush; }
     if (k === 'calm') Snd.rate = 1;
     if (k === 'smash') { Snd.thud(); Snd.bell(880, 0, .16, .6); Snd.bell(1319, Snd.a?.currentTime + .06, .12, .6); spark(a.x, w.foeY(a, f.t), 34, a.k === 'cloud' ? '#cdd3ea' : '#fff', 420); pop(a.x, w.foeY(a, f.t) - 50, pick('smash') + ' +1', true); if (!calm) shake = .8; }
     if (k === 'close') { Snd.bell(1175, 0, .1, .5); pop(f.x, f.y - 120, pick('close')); }
-    if (k === 'mug') { [659, 784, 1047].forEach((n, i) => Snd.bell(n, Snd.a?.currentTime + i * .08, .14)); spark(a.x, a.y, 16, '#ff9fb2'); pop(a.x, a.y - 60, b ? '热可可！+1 颗心' : '热可可，暖暖的', true); joy = 1.5; hearts(); }
+    if (k === 'mug') { [659, 784, 1047].forEach((n, i) => Snd.bell(n, Snd.a?.currentTime + i * .08, .14)); spark(a.x, a.y, 16, '#ff9fb2'); pop(a.x, a.y - 60, '热可可！能量满满', true); joy = 1.5; }
     if (k === 'fail') { failT = .01; failA = ang; hold = false; wish = 0; $('say').classList.add('off'); sayT = 0; f.vy = -260; spark(f.x, f.y - 40, 40, '#ffd98a', 320); [523, 440, 349, 262].forEach((n, i) => Snd.bell(n, Snd.a?.currentTime + i * .16, .16)); Snd.song = null; }
     if (k === 'aurora') { [659, 880, 1319].forEach((n, i) => Snd.bell(n, Snd.a?.currentTime + i * .07, .13)); pop(a.x, a.y - 60, pick('aurora'), true); joy = 1.5; }
     if (k === 'home') { wait = .01; say('点一下，点亮圣诞树', 99); }
@@ -552,7 +553,6 @@ function events() {
   }
   f.ev.length = 0;
 }
-const hearts = () => { [...$('hp').children].forEach((e, i) => e.classList.toggle('gone', i >= f.hp)); };
 let last = 0, acc = 0, botT = 0;
 function update(d) {
   t += d; acc += d; phase += f.speed * d * .036;
@@ -677,7 +677,6 @@ function draw(d) {
   c.save(); c.translate(cam.ox, cam.oy); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
   const x0 = cam.x - cam.ox / cam.z - 160, x1 = cam.x + (W - cam.ox) / cam.z + 160, bot = cam.y + (H - cam.oy) / cam.z + 40;
   for (const r of w.ribbons) if (r.x > x0 && r.x < x1) ribbon(r.x, r.y, t, r.got);
-  for (let i = Math.floor(x0 / 88); i * 88 < x1; i++) { const h = hash(i + .5), x = i * 88 + h * 50, q = w.chapter(x), dens = q < 1 ? .2 : q < 2 ? .62 : .3; if (hash(i + 300) < dens && (w.endless || x < w.L - 900)) { const ice = q > 2; pine(x, w.T(x) + 8, .75 + h * .75, ice ? '#4f8597' : '#2f6b5e', ice ? '#3b6a83' : '#23534f', ice ? '#e4f6ff' : '#fff5f0'); if (h > .55) { const k = .75 + h * .75, y = w.T(x) + 8; shine(x, y - 107 * k, 24, .8); star(x, y - 107 * k, 7, 0); for (let j = 0; j < 5; j++) ball(x + Math.sin(j * 2.4 + i) * (5 + j * 4) * k, y - (88 - j * 16) * k, 2.3, Math.sin(t * 3 + j * 2 + i) > -.3 ? ['#ffd98a', '#ff9fb2', '#fff'][j % 3] : '#4f8a7c'); } } }
   let near = null; for (const h of w.houses) if (h.x > x0 && h.x < x1) { if (!h.done && !near) near = h; house(h.x, w.T(h.x) + 6, h.v, h.lit === 1, t, !h.done); }
   if (!w.endless && f.x > w.L - 3000) town(x0, x1);
 
@@ -687,8 +686,9 @@ function draw(d) {
   c.strokeStyle = '#fff'; c.lineWidth = 6; c.lineJoin = 'round'; c.beginPath(); for (let x = x0; x <= x1; x += 10) c.lineTo(x, w.T(x) + 2); c.stroke();
   for (let i = Math.floor(x0 / 70); i * 70 < x1; i++) { const x = i * 70 + hash(i) * 60; c.globalAlpha = .25 + .6 * Math.abs(Math.sin(t * 1.5 + i)); ball(x, w.T(x) + 26 + hash(i + 60) * 260, 1.4 + hash(i + 7) * 1.8, '#fff'); } c.globalAlpha = 1;
 
+  for (let i = Math.floor(x0 / 88); i * 88 < x1; i++) { const h = hash(i + .5), x = i * 88 + h * 50, q = w.chapter(x), dens = q < 1 ? .25 : q < 2 ? .7 : .35; if (hash(i + 300) < dens && (w.endless || x < w.L - 900)) { const k = .5 + h * .35, ice = q > 2; c.globalAlpha = .5; pine(x, w.T(x) + 70 + 110 * k + hash(i + 41) * 150, k, ice ? '#4f8597' : '#2f6b5e', ice ? '#3b6a83' : '#23534f', ice ? '#e4f6ff' : '#fff5f0'); c.globalAlpha = 1; } } /* 前景的小树，不会撞到 */
   for (const s of w.stars) if (!s.got && s.x > x0 && s.x < x1) { shine(s.x, s.y, 26, .7); star(s.x, s.y, 12, Math.sin(t * 2 + s.x) * .25); }
-  for (const o of w.foes) if (o.x > x0 && o.x < x1) { const y = w.foeY(o, f.t); c.globalAlpha = o.hit ? .35 : 1; if (o.k === 'cloud') cloud(o.x, y + Math.sin(t * 2 + o.x) * 4); else if (o.k === 'owl') { if (!o.hit) owl(o.x, y, t); } else if (o.k === 'ball') { if (!o.hit) roller(o.x, y, t); } else if (!o.hit) snowy(o.x, w.T(o.x) + 6, t); c.globalAlpha = 1; }
+  for (const o of w.foes) if (o.x > x0 && o.x < x1) { const y = w.foeY(o, f.t); c.globalAlpha = o.hit ? .35 : 1; if (o.k === 'cloud') cloud(o.x, y + Math.sin(t * 2 + o.x) * 4); else if (o.k === 'owl') { if (!o.hit) owl(o.x, y, t); } else if (o.k === 'house') ; else if (o.k === 'tree') { if (!o.hit || !f.smashed) xtree(o.x, w.T(o.x) + 6, t); } else if (o.k === 'ball') { if (!o.hit) roller(o.x, y, t); } else if (!o.hit) snowy(o.x, w.T(o.x) + 6, t); c.globalAlpha = 1; }
   for (const m of w.mugs) if (!m.got && m.x > x0 && m.x < x1) mug(m.x, m.y, t);
 
   if (f.speed > 420 || f.combo > 1) for (let i = 1; i < trail.length; i++) { const [a, b] = trail[i - 1], [e, h, k] = trail[i], q = i / trail.length; c.strokeStyle = k > 2 || f.rush > 0 ? `rgba(255,217,138,${q * .8})` : `rgba(255,255,255,${q * .4})`; c.lineWidth = q * (k > 2 ? 13 : 7); c.lineCap = 'butt'; c.beginPath(); c.moveTo(a, b); c.lineTo(e, h); c.stroke(); }
@@ -715,8 +715,8 @@ let wasHold = false;
 function hint() {
   if (mode === 'title' || f.t > 25 || dives > 5 || f.stop) return;
   if (wasHold && !hold && f.alt > 90) dives++; wasHold = hold;
-  const foe = w.foes.find(o => o.k === 'snow' && !o.hit && o.x > f.x && o.x < f.x + 520);
-  const txt = foe && !hold && f.alt < 90 ? '前面有雪人，按住！' : !hold && f.alt < 60 ? '按住，飞！' : hold && f.alt > 230 ? '松开，滑下去' : ''; if (!txt) return;
+  const foe = w.foes.find(o => HIT[o.k][1] > 37 && !o.hit && o.x > f.x && o.x < f.x + 520);
+  const txt = foe && !hold && f.alt < 90 ? '前面有东西，按住！' : !hold && f.alt < 60 ? '按住，飞！' : hold && f.alt > 230 ? '松开，滑下去' : ''; if (!txt) return;
   c.font = `${Math.max(28, 36 * z0)}px "ZCOOL KuaiLe","Yuanti SC","PingFang SC",sans-serif`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 8; c.strokeStyle = '#4a2438'; c.strokeText(txt, W / 2, H * .24); c.fillStyle = '#ffd98a'; c.fillText(txt, W / 2, H * .24);
 }
 /* 终点的小镇 */
@@ -746,14 +746,14 @@ function paintLogo() {
   path(null, B, '#fff6ea', 13); ball(0, 25, 12, '#fff6ea'); ball(0, 24, 8, '#a8622a'); path('#f6b94a', B, '#8a4a24', 3); path('#ffe39a', 'M-4 -28C-15 -25 -14 -6 -18 9H-9C-8 -6 -9 -20 -4 -28Z'); path(null, 'M-27 14H27', '#d98a30', 3); path('#ec3f5c', 'M0 -34C-16 -50 -30 -44 -26 -34C-24 -26 -10 -28 0 -34C16 -50 30 -44 26 -34C24 -26 10 -28 0 -34Z', '#fff6ea', 3); ball(0, -35, 6, '#cf2f4c'); path(null, 'M-44 -6Q-50 4 -48 14M44 -6Q50 4 48 14', '#ffe39a', 4); c.restore(); c = old;
 }
 function paintFace() { const g = $('face').getContext('2d'), old = c; const l = g.createLinearGradient(0, 0, 0, 204); l.addColorStop(0, '#6a5aa8'); l.addColorStop(1, '#f0a9bd'); g.fillStyle = l; g.fillRect(0, 0, 204, 204); g.setTransform(2.9, 0, 0, 2.9, 96, 254); c = g; girl(0, 1); c = old; }
-paintFace(); const fonts = () => { document.fonts?.load('40px "ZCOOL KuaiLe"', '叮咚！圣诞特快').then(paintLogo).catch(() => {}); document.fonts?.load('40px "ZCOOL KuaiLe"', '圣诞冲刺按住松开滑下去飞！前面有雪人热可暖颗心，顺风+×0123456789' + Object.values(REACT).flat().join('')).catch(() => {}); };
+paintFace(); const fonts = () => { document.fonts?.load('40px "ZCOOL KuaiLe"', '叮咚！圣诞特快').then(paintLogo).catch(() => {}); document.fonts?.load('40px "ZCOOL KuaiLe"', '圣诞冲刺按住松开滑下去飞！前面有东西热可暖颗心，顺风+×0123456789' + Object.values(REACT).flat().join('')).catch(() => {}); };
 if (document.readyState === 'complete') fonts(); else addEventListener('load', fonts);
 resize();
 const hot = window.claude?.hot;
 hot?.snapshot(() => mode === 'title' || !$('end').hidden ? {} : { mode, x: f.x, gifts: f.gifts, stars: f.starsGot, best: f.best, t: f.t, time: f.time, hp: f.hp, said });
 function boot(s = {}) {
   fly('title');
-  if (s?.mode) { fly(s.mode); w.grow(s.x + 5000); Object.assign(f, { x: s.x, y: w.T(s.x), gifts: s.gifts, starsGot: s.stars, best: s.best, t: s.t, time: s.time, hp: s.hp || 3 }); hearts(); for (const h of w.houses) if (h.x < s.x) h.done = 1; said = s.said; camera(1); pause(true); }
+  if (s?.mode) { fly(s.mode); w.grow(s.x + 5000); Object.assign(f, { x: s.x, y: w.T(s.x), gifts: s.gifts, starsGot: s.stars, best: s.best, t: s.t, time: s.time, hp: 1 }); for (const h of w.houses) if (h.x < s.x) h.done = 1; said = s.said; camera(1); pause(true); }
   requestAnimationFrame(n => { last = n; frame(n); });
 }
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
