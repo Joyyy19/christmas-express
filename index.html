@@ -179,32 +179,16 @@ function pilot(f) {
 }
 </script>
 <script>
-/* ★ 想改名字、署名、悄悄话和信，只改这个文件 ★
-   {name} 会换成玩的人填的名字，{gifts} 会换成送出的礼物数。
-   链接结尾加 #love 是恋人版，#friend 是朋友版，#me 是自己玩的版本，不加就是通用版。 */
+/* 想改署名、悄悄话和信，只改这个文件 */
 const CUSTOM = {
-  from: '',        // 信末署名，比如 '小雨'
-  heroImage: '',   // 你的形象（透明底图片），留空用画好的女孩
-  guestImage: '',  // 乘客的形象，留空用小熊
+  from: '',        // 信末署名
+  heroImage: '',   // 主角图片（透明底），留空用画好的女孩
+  guestImage: '',  // 乘客图片，留空用小熊
 };
 /* 每句尽量不超过 12 个字；第 6 句是许愿，玩家按住后她会回应 */
 const WORDS = {
-  any: {
-    lines: ['叮咚！快上车，{name}', '冷不冷？毯子给你', '快看，那盏灯是你点亮的', '嘘，森林睡着了', '今年辛苦啦，抱一下', '极光来啦，按住许个愿', '偷偷绕远路，想多陪陪你', '看到那棵树了吗？'],
-    letter: '到家啦。\n今晚亮起的灯，\n每一盏都有你的功劳。\n谢谢你陪我飞这一趟。\n圣诞快乐！',
-  },
-  love: {
-    lines: ['叮咚！来接你啦，{name}', '手给我，帮你捂热', '快看，那盏灯是你点亮的', '嘘，这里只有我们俩', '今年最开心的事，是你', '极光来啦，按住许个愿', '故意绕远路，你别拆穿我', '看到了吗？我们的家'],
-    letter: '到家啦。\n飞过那么多屋顶，\n我只想停在有你的这一个。\n圣诞快乐，我爱你。',
-  },
-  friend: {
-    lines: ['叮咚！别磨蹭，{name}', '抓紧哦，我昨天才学会开', '快看，那盏灯是你点亮的', '嘘，小声讲个八卦', '烦心事？从这儿丢下去！', '极光来啦，按住许个愿', '还不想回家，你也是吧', '到你家啦，夜宵你请'],
-    letter: '到家啦。\n你今晚飞得超棒，\n尖叫也超大声。\n明年还来接你，不许放我鸽子。\n圣诞快乐！',
-  },
-  me: {
-    lines: ['叮咚！圣诞到啦，{name}', '今晚不赶时间', '快看，那盏灯是你点亮的', '嘘，听雪落下来', '今年辛苦啦，抱抱自己', '极光来啦，按住许个愿', '绕点远路也没关系', '看，家里的灯在等你'],
-    letter: '到家啦。\n最后一份礼物，是给你的。\n这一年，你已经做得很好了。\n圣诞快乐！',
-  },
+  lines: ['叮咚！快上车', '冷不冷？毯子给你', '快看，那盏灯是你点亮的', '嘘，森林睡着了', '今年辛苦啦，抱一下', '极光来啦，按住许个愿', '偷偷绕远路，想多陪陪你', '看到那棵树了吗？'],
+  letter: '到家啦。\n今晚亮起的灯，\n每一盏都有你的功劳。\n谢谢你陪我飞这一趟。\n圣诞快乐！',
 };
 /* 她对玩家操作的反应，随机挑一句 */
 const REACT = {
@@ -408,12 +392,8 @@ function sled(t, joy, up) {
 }
 
 /* ───── 状态 ───── */
-let mode = 'title', f, w, hold = false, paused = false, t = 0, bits = [], trail = [], pops = [], joy = 0, ang = 0, shake = 0, said = 0, sayT = 0, dives = 0, homeT = 0, words, nm = '';
+let mode = 'title', f, w, hold = false, paused = false, t = 0, bits = [], trail = [], pops = [], joy = 0, ang = 0, shake = 0, said = 0, sayT = 0, dives = 0, homeT = 0;
 let phase = 0, danger = 0;
-const guest = () => nm.trim() || (words === WORDS.me ? '' : '你');
-const fill = s => s.replaceAll('，{name}', nm.trim() ? '，' + nm.trim() : '').replaceAll('{name}', guest()).replaceAll('{gifts}份', f.gifts ? ` ${f.gifts} 份` : '好多');
-function pickWords() { words = WORDS[location.hash.slice(1)] || WORDS.any; }
-addEventListener('hashchange', pickWords); pickWords();
 function say(s, d = 4.2) { $('line').replaceChildren(...[...s].map((q, i) => { const e = document.createElement('i'); e.textContent = q; e.style.animationDelay = i * .035 + 's'; return e; })); $('sr').textContent = s; $('say').classList.remove('off'); sayT = d; quiet = 5; }
 const pick = k => REACT[k][Math.floor(Math.random() * REACT[k].length)];
 let quiet = 0, idle = 0, wish = 0, wait = 0; /* 离下次搭话的时间、多久没按、许愿、等玩家点灯 */
@@ -433,7 +413,7 @@ function finish(dawn) {
   if (dawn) {
     const km = Math.round(f.x / 100), best = store.get('best', 0); if (km > best) store.set('best', km);
     $('body').textContent = km > best ? `天亮啦。\n你飞了 ${km} 里，\n新纪录！` : `天亮啦。\n你飞了 ${km} 里，\n离纪录还差 ${best - km} 里。`; $('sign').textContent = '';
-  } else { $('body').textContent = (nm.trim() ? nm.trim() + '：\n' : '') + fill(words.letter); $('sign').textContent = CUSTOM.from; }
+  } else { $('body').textContent = WORDS.letter; $('sign').textContent = CUSTOM.from; }
   $('sum').textContent = `礼物 ${f.gifts}　星星 ${f.starsGot}　顺风 ×${f.best}`;
   $('again').textContent = dawn ? '再来嘛，就一次' : '再飞一次'; $('more').textContent = dawn ? '回到小镇' : '不想回家';
   $('end').hidden = false; L.scrollTop = 0; Snd.wind(0); $('again').focus({ preventScroll: true });
@@ -484,7 +464,7 @@ function update(d) {
   if (mode === 'title') { botT -= d; if (botT < 0) { botT = .08; hold = pilot(f); } }
   while (acc >= 1 / 120) { f.step(1 / 120, hold); acc -= 1 / 120; } events();
   if (mode === 'story') {
-    const p = f.x / w.L; while (said < 8 && p > [0, .11, .23, .36, .52, .69, .82, .93][said]) { say(fill(words.lines[said++])); if (said === 6) wish = .01; }
+    const p = f.x / w.L; while (said < 8 && p > [0, .11, .23, .36, .52, .69, .82, .93][said]) { say(WORDS.lines[said++]); if (said === 6) wish = .01; }
     if (wish) { wish += d; if (wish > 1.6 && hold || wish > 7) { const ok = hold; wish = 0; if (ok) { say(pick('wish'), 3); joy = 2; spark(f.x, f.y - 70, 26, '#ffd98a', 260); [784, 988, 1175, 1568].forEach((n, i) => Snd.bell(n, Snd.a?.currentTime + i * .09, .12)); } } }
     if (wait && (wait += d) > 8) light();
     if (homeT) { homeT += d; for (const h of w.homes || []) if (homeT > h.at && !h.lit) { h.lit = 1; Snd.bell(SCALE[(h.v * 3 + 4) % 9], 0, .1); } if (homeT > 5 && $('end').hidden) finish(false); }
@@ -669,10 +649,10 @@ paintFace(); const fonts = () => { document.fonts?.load('40px "ZCOOL KuaiLe"', '
 if (document.readyState === 'complete') fonts(); else addEventListener('load', fonts);
 resize();
 const hot = window.claude?.hot;
-hot?.snapshot(() => mode === 'title' || !$('end').hidden ? {} : { mode, x: f.x, gifts: f.gifts, stars: f.starsGot, best: f.best, t: f.t, time: f.time, said, nm });
+hot?.snapshot(() => mode === 'title' || !$('end').hidden ? {} : { mode, x: f.x, gifts: f.gifts, stars: f.starsGot, best: f.best, t: f.t, time: f.time, said });
 function boot(s = {}) {
   fly('title');
-  if (s?.mode) { nm = s.nm || ''; fly(s.mode); w.grow(s.x + 5000); Object.assign(f, { x: s.x, y: w.T(s.x), gifts: s.gifts, starsGot: s.stars, best: s.best, t: s.t, time: s.time }); for (const h of w.houses) if (h.x < s.x) h.done = 1; said = s.said; camera(1); pause(true); }
+  if (s?.mode) { fly(s.mode); w.grow(s.x + 5000); Object.assign(f, { x: s.x, y: w.T(s.x), gifts: s.gifts, starsGot: s.stars, best: s.best, t: s.t, time: s.time }); for (const h of w.houses) if (h.x < s.x) h.done = 1; said = s.said; camera(1); pause(true); }
   requestAnimationFrame(n => { last = n; frame(n); });
 }
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
