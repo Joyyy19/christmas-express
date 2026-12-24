@@ -69,7 +69,7 @@ form{display:flex;flex-direction:column;gap:14px;align-items:center}
 <script>
 /* 飞行手感与关卡。y 轴向下，雪面高度由 world.T(x) 给出。 */
 /* 按住时向上的力 lift、松开时的重力 fall、最快升降速度、天空顶、巡航速度 */
-const TUNE = { lift: 1500, fall: 1150, up: 430, down: 470, sky: -560, cruise: 520, min: 390, cap: 900, length: 98000, need: 45, rush: 4 }; // need：集多少星星能冲刺，rush：冲刺几秒
+const TUNE = { lift: 1500, fall: 1150, up: 430, down: 470, sky: -560, cruise: 520, min: 390, cap: 900, length: 98000, need: 50, rush: 4 }; // need：集多少星星能冲刺，rush：冲刺几秒
 
 function rng(seed) {
   return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -109,21 +109,22 @@ class World {
       if (n % 3 === 2) { const h = R(170, 260), g = R(50, 90); for (let i = 0; i < 8; i++) this.stars.push({ x: cx + 40 + i * 72, y: top + 60 - h - Math.sin(i / 7 * Math.PI * 2) * g }); }
       if (n % 5 === 3) for (let i = 0; i < 5; i++) this.stars.push({ x: cx + wd * (.3 + i * .15), y: null });
       /* 障碍：雪人站在坡上，雪球迎面滚来，乌云停在空中，猫头鹰上下飘 */
-      const lv = this.level(x), foe = (k, x, y) => this.foes.push({ k, x, y });
-      if (n > 2 && n % 4 === 1) foe('snow', cx + wd * R(.35, .7), null);
-      if (lv > .5 && n % 4 === 3) foe('ball', cx + wd * .5 + 500, null);
-      if (n > 4 && n % 4 === 2) foe('cloud', cx + R(200, 400), top - R(100, 260));
-      if (lv >= 1 && n % 4 === 0) foe('owl', cx + R(230, 380), top - R(110, 190));
-      if (lv >= 2 && n % 12 === 1) foe('cloud', cx + wd * .5, top - R(210, 260)); // 和雪人上下夹成一道缝
-      if (n > 3 && n % 3 === 0) foe('cloud', cx + R(60, 200), TUNE.sky - 30); // 高空也有乌云，不能一直按住
-      if (n % 8 === 5) this.mugs.push({ x: cx + wd * .5, y: top - 90 });
+      const lv = this.level(x), foe = (k, x, alt) => this.foes.push({ k, x, y: null, alt, sway: k === 'owl' ? 55 : k === 'cloud' && lv > 1 ? 20 : 0 }); // alt：离雪面多高
+      if (n > 1 && n % 4 === 1) foe('snow', cx + wd * R(.35, .7), 42);
+      if (n > 3 && n % 4 === 3) foe(lv > .4 ? 'ball' : 'snow', cx + wd * .5 + (lv > .4 ? 500 : 0), 42);
+      if (n > 2 && n % 2 === 0 && (lv > .6 || n % 6)) foe('cloud', cx + wd * R(.85, 1.1), R(140, 250)); // 低空乌云停在谷底上方，就在平时飞的高度，可以钻过去也可以飞过去
+      if (n > 2 && n % 4 === 3) foe('cloud', cx - R(0, 60), n % 8 < 4 ? R(170, 240) : R(290, 410)); // 坡顶上的乌云，一会儿低一会儿高
+      if (lv < .8 && n > 8 && n % 16 === 13) foe('cloud', cx + R(0, 60), R(205, 260)); // 专门拦住一直平飞的
+      if (lv >= 1 && n % 8 === 0) foe('owl', cx + wd + R(60, 160), R(200, 260));
+      if (n > 3 && n % 3 === 0) { foe('cloud', cx + R(60, 200), 0); this.foes[this.foes.length - 1].y = TUNE.sky - 30; } // 高空乌云，不能一直按住
+      if (n % 12 === 5) this.mugs.push({ x: cx + wd * .5, y: top - 90 });
       if (ch === 2 && n % 2 === 0) this.ribbons.push({ x: cx + R(120, 260), y: top - R(120, 220) });
     }
     for (const s of this.stars) if (s.y === null) s.y = this.T(s.x) - 34;
+    for (const o of this.foes) if (o.y === null) o.y = this.T(o.x) - o.alt;
     this.stars = this.stars.filter(s => s.got || !this.foes.some(o => o.k === 'cloud' && o.y !== null && Math.abs(s.x - o.x) < 110 && Math.abs(s.y - o.y) < 85)); // 星星不藏在乌云里
-    for (const o of this.foes) if (o.y === null) o.y = this.T(o.x) - 42;
   }
-  foeY(o, t) { return o.k === 'owl' ? o.y + Math.sin(t * 1.6 + o.x) * 50 : o.y; }
+  foeY(o, t) { return o.sway ? o.y + Math.sin(t * 1.6 + o.x) * o.sway : o.y; }
   seg(x) {
     const k = this.k; let i = this.i;
     while (i > 0 && k[i][0] > x) i--;
@@ -189,7 +190,7 @@ class Flight {
       if (o.k === 'ball' && o.x - this.x < 1000 && o.x > this.x - 700) { o.x -= 190 * d; o.y = w.T(o.x) - 36; }
       const dx = o.x - this.x - 10, dy = Math.abs(w.foeY(o, this.t) - this.y + 32), big = o.k === 'cloud';
       if (fast) { if (Math.abs(dx) < 120 && dy < 120) { o.hit = 1; this.smashed++; this.gifts++; this.ev.push(['smash', o]); } continue; }
-      if (this.safe <= 0 && Math.abs(dx) < (big ? 64 : o.k === 'owl' ? 38 : 46) && dy < (o.k === 'owl' ? 36 : 44)) {
+      if (this.safe <= 0 && Math.abs(dx) < (big ? 54 : o.k === 'owl' ? 38 : 46) && dy < (o.k === "owl" ? 34 : 38)) {
         o.hit = 1; this.hp--; this.safe = 1.4; this.combo = 0; this.vx *= .7; this.power = Math.floor(this.power / 2); this.ev.push(['hit', o]);
         if (this.hp <= 0) { this.stop = true; this.ev.push(['fail', o]); return; }
       } else if (!o.past && dx < -50) { o.past = 1; if (this.safe <= 0 && dy < 95 && !home) { this.charge(4); this.ev.push(['close', o]); } }
